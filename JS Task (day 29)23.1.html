@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Task28 (23.01)</title>
+</head>
+<body>
+   <h1>Task 11</h1>
+   <h2>Create an input field and display entered text below</h2>
+      <h2>Type Something:</h2>
+  <input type="text" id="textInput" placeholder="Enter text here..." />
+  <div id="display"></div>
+
+  <script>
+    const input = document.getElementById('textInput');
+    const display = document.getElementById('display');
+
+    input.addEventListener('input', () => {
+      display.textContent = input.value;
+    });
+  </script><hr>
+  
+<h1>Task 12</h1>
+<h2>Convert input text to uppercase on button click</h2>
+   <h2>Enter Text:</h2>
+  <input type="text" id="textInput" placeholder="Type something..." />
+  <button id="convertBtn">Convert to Uppercase</button>
+
+  <div id="display"></div>
+
+  <script>
+    const input1 = document.getElementById('textInput');
+    const button = document.getElementById('convertBtn');
+    const display1 = document.getElementById('display');
+
+    button.addEventListener('click', () => {
+      // Convert input value to uppercase and display it
+      display.textContent = input.value.toUpperCase();
+    });
+  </script><hr>  
+    
+<h1>Task 13</h1>
+<h2>Create a simple login form (username & password)</h2>
+    <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" name="username" placeholder="Username" required>
+      <input type="password" id="password" name="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <div class="forgot">
+      <a href="#">Forgot password?</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      // Simple check (for demonstration only)
+      if(username === "admin" && password === "1234") {
+        alert("Login successful!");
+      } else {
+        alert("Invalid username or password.");
+      }
+    });
+  </script><hr>
+
+<h1>Task 14</h1>
+<h2>Display form values on submit</h2>
+    <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" name="username" placeholder="Username" required>
+      <input type="password" id="password" name="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="display-values" id="displayValues"></div>
+  </div>
+
+  <script>
+    const form2= document.getElementById('loginForm');
+    const display2 = document.getElementById('displayValues');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // Prevent page reload
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      display.innerHTML = `<strong>Username:</strong> ${username}<br> 
+                           <strong>Password:</strong> ${password}`;
+    });
+  </script><hr>
+
+<h1>Task 15</h1>
+  <h2> Show a message conditionally based on login status</h2>
+     <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" name="username" placeholder="Username" required>
+      <input type="password" id="password" name="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="message" id="messageBox"></div>
+  </div>
+
+  <script>
+    const form3 = document.getElementById('loginForm');
+    const messageBox = document.getElementById('messageBox');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // prevent form submission
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      // Example login check
+      if(username === "admin" && password === "1234") {
+        messageBox.textContent = "Login successful! Welcome, " + username + ".";
+        messageBox.className = "message success";
+        messageBox.style.display = "block";
+      } else {
+        messageBox.textContent = "Invalid username or password. Try again.";
+        messageBox.className = "message error";
+        messageBox.style.display = "block";
+      }
+    });
+  </script><hr>
+
+<h1>Task 16</h1>
+<h2>Create a list using an array and display it using map()</h2>
+   <h2>My List</h2>
+  <ul id="myList"></ul>
+
+  <script>
+    // Create an array
+    const fruits = ["Apple", "Banana", "Cherry", "Mango", "Orange"];
+
+    // Get the ul element
+    const listElement = document.getElementById("myList");
+
+    // Use map() to create list items and display them
+    listElement.innerHTML = fruits
+      .map(fruit => <li>${fruit}</li>)
+      .join(""); // join to convert array into a single string
+  </script><hr>
+
+  <h1>Task 17</h1>
+  <h2>Display index value along with list items</h2>
+   <h2>Fruits List with Index</h2>
+  <ul id="myList"></ul>
+
+  <script>
+    // Array of fruits
+    const fruits1 = ["Apple", "Banana", "Cherry", "Mango", "Orange"];
+
+    // Get the ul element
+    const listElement = document.getElementById("myList");
+
+    // Use map() to display index + item
+    listElement.innerHTML = fruits
+      .map((fruit, index) => <li>${index + 1}. ${fruit}</li>) // index starts from 0
+      .join("");
+  </script><hr>
+
+<h1>Task 18</h1>
+<h2>Render a component conditionally using if or ternary</h2>
+    <h2>Conditional Rendering Example</h2>
+  <button id="loginBtn">Login</button>
+  <button id="logoutBtn">Logout</button>
+
+  <div id="statusMessage"></div>
+
+  <script>
+    let isLoggedIn = false; // initial login status
+
+    const statusDiv = document.getElementById('statusMessage');
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    // Function to render message using if statement
+    function renderMessage() {
+      if (isLoggedIn) {
+        statusDiv.innerHTML = <div class="message success">Welcome! You are logged in.</div>;
+      } else {
+        statusDiv.innerHTML = <div class="message error">You are not logged in.</div>;
+      }
+    }
+
+    // OR using ternary operator
+    function renderMessageTernary() {
+      statusDiv.innerHTML = isLoggedIn
+        ? <div class="message success">Welcome! You are logged in.</div>
+        : <div class="message error">You are not logged in.</div>;
+    }
+
+    // Initial render
+    renderMessage();
+
+    // Button click events
+    loginBtn.addEventListener('click', () => {
+      isLoggedIn = true;
+      renderMessageTernary(); // you can use either renderMessage() or renderMessageTernary()
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      isLoggedIn = false;
+      renderMessageTernary();
+    });
+  </script><hr>
+  
+<h1>Task 19</h1>
+<h2>Create a button and disable it based on state</h2>
+   <h2>Button Disabled Example</h2>
+  <button id="actionBtn" class="active-btn">Click Me</button>
+  <button id="toggleBtn">Toggle State</button>
+
+  <script>
+    let isDisabled = false; // state variable
+
+    const actionBtn = document.getElementById('actionBtn');
+    const toggleBtn = document.getElementById('toggleBtn');
+
+    // Function to update button disabled state
+    function updateButton() {
+      actionBtn.disabled = isDisabled;
+    }
+
+    // Initial render
+    updateButton();
+
+    // Toggle state on button click
+    toggleBtn.addEventListener('click', () => {
+      isDisabled = !isDisabled; // toggle state
+      updateButton();
+    });
+  </script><hr>
+  
+  <h1>Task 28</h1>
+  <h2>Validate form fields before submission</h2>
+   <h2>Form Validation Example</h2>
+
+  <form id="myForm" novalidate>
+    <label>Username:</label>
+    <input type="text" id="username" name="username" placeholder="Enter username">
+    <div class="error" id="usernameError"></div>
+
+    <label>Email:</label>
+    <input type="email" id="email" name="email" placeholder="Enter email">
+    <div class="error" id="emailError"></div>
+
+    <label>Password:</label>
+    <input type="password" id="password" name="password" placeholder="Enter password">
+    <div class="error" id="passwordError"></div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const form5 = document.getElementById('myForm');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // prevent form submission
+
+      // Get input values
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      // Get error divs
+      const usernameError = document.getElementById('usernameError');
+      const emailError = document.getElementById('emailError');
+      const passwordError = document.getElementById('passwordError');
+
+      // Reset errors
+      usernameError.textContent = '';
+      emailError.textContent = '';
+      passwordError.textContent = '';
+
+      let isValid = true;
+
+      // Username validation
+      if (username === '') {
+        usernameError.textContent = 'Username is required';
+        isValid = false;
+      }
+
+      // Email validation
+      if (email === '') {
+        emailError.textContent = 'Email is required';
+        isValid = false;
+      } else if (!/^\S+@\S+\.\S+$/.test(email)) {
+        emailError.textContent = 'Email is invalid';
+        isValid = false;
+      }
+
+      // Password validation
+      if (password === '') {
+        passwordError.textContent = 'Password is required';
+        isValid = false;
+      } else if (password.length < 6) {
+        passwordError.textContent = 'Password must be at least 6 characters';
+        isValid = false;
+      }
+
+      if (isValid) {
+        alert(`Form submitted successfully!\nUsername: ${username}\nEmail: ${email}`);
+        form.reset(); // reset form
+      }
+    });
+  </script><hr>
+
+<h1>Task 29</h1>
+<h2>Display error message conditionally for empty input</h2>
+   <h2>Conditional Error Message Example</h2>
+
+  <form id="myForm">
+    <label>Username:</label>
+    <input type="text" id="username" placeholder="Enter username">
+    <div class="error" id="usernameError">Username cannot be empty!</div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const form4 = document.getElementById('myForm');
+    const usernameInput = document.getElementById('username');
+    const usernameError = document.getElementById('usernameError');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // prevent form submission
+
+      // Check if input is empty
+      if (usernameInput.value.trim() === '') {
+        usernameError.style.display = 'block'; // show error
+      } else {
+        usernameError.style.display = 'none'; // hide error
+        alert('Form submitted successfully!\nUsername: ' + usernameInput.value);
+        form.reset();
+      }
+    });
+  </script><hr>  
+   
+<h1>Task 30</h1>
+<h2>Create a todo list with add functionality</h2>
+   <h2>Todo List</h2>
+
+  <input type="text" id="todoInput" placeholder="Enter a task">
+  <button onclick="addTodo()">Add</button>
+
+  <ul id="todoList"></ul>
+
+  <script>
+    function addTodo() {
+      const input = document.getElementById("todoInput");
+      const todoText = input.value.trim();
+
+      if (todoText === "") {
+        alert("Please enter a task");
+        return;
+      }
+
+      const li = document.createElement("li");
+      li.textContent = todoText;
+
+      document.getElementById("todoList").appendChild(li);
+
+      input.value = ""; // clear input
+    }
+  </script><hr>
+
+  <h1>Task 31</h1>
+  <h2>Delete an item from todo list</h2>
+     <h2>Todo List</h2>
+
+  <input type="text" id="todoInput" placeholder="Enter a task">
+  <button onclick="addTodo()">Add</button>
+
+  <ul id="todoList"></ul>
+
+  <script>
+    function addTodo() {
+      const input = document.getElementById("todoInput");
+      const todoText = input.value.trim();
+
+      if (todoText === "") {
+        alert("Please enter a task");
+        return;
+      }
+
+      // Create list item
+      const li = document.createElement("li");
+      li.textContent = todoText;
+
+      // Create delete button
+      const deleteButton = document.createElement("button");
+      deleteButton.textContent = "Delete";
+      deleteButton.classList.add("delete-btn");
+
+      // Delete function
+      deleteButton.onclick = function () {
+        li.remove();
+      };
+
+      // Attach delete button to li
+      li.appendChild(deleteButton);
+
+      // Add li to list
+      document.getElementById("todoList").appendChild(li);
+
+      input.value = "";
+    }
+  </script><hr>
+
+  <h1>Task 31</h1>
+<h2>Mark todo item as completed</h2>
+    <h2>Todo List</h2>
+
+  <input type="text" id="todoInput" placeholder="Enter a task">
+  <button onclick="addTodo()">Add</button>
+
+  <ul id="todoList"></ul>
+
+  <script>
+    function addTodo() {
+      const input = document.getElementById("todoInput");
+      const todoText = input.value.trim();
+
+      if (todoText === "") {
+        alert("Please enter a task");
+        return;
+      }
+
+      const li = document.createElement("li");
+      li.textContent = todoText;
+
+      // Mark completed on click
+      li.onclick = function () {
+        li.classList.toggle("completed");
+      };
+
+      // Delete button
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.classList.add("delete-btn");
+
+      deleteBtn.onclick = function (e) {
+        e.stopPropagation(); // prevent li click trigger
+        li.remove();
+      };
+
+      li.appendChild(deleteBtn);
+      document.getElementById("todoList").appendChild(li);
+
+      input.value = "";
+    }
+  </script><hr>
+
+<h1>Task 33</h1>
+<h2>Filter completed and pending todos</h2>
+   <h2>Todo List with Filters</h2>
+
+  <input type="text" id="todoInput" placeholder="Enter a task">
+  <button onclick="addTodo()">Add</button>
+
+  <div class="filter-btns">
+    <button onclick="filterTodos('all')">All</button>
+    <button onclick="filterTodos('completed')">Completed</button>
+    <button onclick="filterTodos('pending')">Pending</button>
+  </div>
+
+  <ul id="todoList"></ul>
+
+  <script>
+    function addTodo() {
+      const input = document.getElementById("todoInput");
+      const todoText = input.value.trim();
+      if (todoText === "") {
+        alert("Please enter a task");
+        return;
+      }
+
+      // Create list item
+      const li = document.createElement("li");
+      li.textContent = todoText;
+
+      // Mark completed on click
+      li.onclick = function () {
+        li.classList.toggle("completed");
+      };
+
+      // Delete button
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.classList.add("delete-btn");
+
+      deleteBtn.onclick = function (e) {
+        e.stopPropagation();
+        li.remove();
+      };
+
+      li.appendChild(deleteBtn);
+      document.getElementById("todoList").appendChild(li);
+
+      input.value = "";
+    }
+
+    // Filtering function
+    function filterTodos(type) {
+      const todos = document.querySelectorAll("#todoList li");
+
+      todos.forEach((todo) => {
+        switch (type) {
+          case "all":
+            todo.style.display = "flex";
+            break;
+
+          case "completed":
+            todo.classList.contains("completed")
+              ? (todo.style.display = "flex")
+              : (todo.style.display = "none");
+            break;
+
+          case "pending":
+            !todo.classList.contains("completed")
+              ? (todo.style.display = "flex")
+              : (todo.style.display = "none");
+            break;
+        }
+      });
+    }
+  </script><hr>
+
+<h1>Task 35</h1>
+   <h2>Update Document Title Dynamically</h2>
+
+  <input type="text" id="titleInput" placeholder="Type something to update title">
+
+  <script>
+    const input2 = document.getElementById("titleInput");
+
+    // Equivalent to useEffect watching input value
+    input.addEventListener("input", function () {
+      document.title = input.value === "" ? "Default Title" : input.value;
+    });
+  </script><hr>
+
+<h1>Task 36</h1> 
+<h2>Fetch data from a public API and display it</h2>
+   <h2>Fetch Users from API</h2>
+
+  <button onclick="fetchUsers()">Load Users</button>
+
+  <div id="userContainer"></div>
+
+  <script>
+    function fetchUsers() {
+      fetch("https://jsonplaceholder.typicode.com/users")
+        .then(response => response.json())
+        .then(data => {
+          const container = document.getElementById("userContainer");
+          container.innerHTML = ""; // Clear old data
+
+          data.forEach(user => {
+            const div = document.createElement("div");
+            div.className = "user";
+            div.innerHTML = `
+              <strong>Name:</strong> ${user.name} <br>
+              <strong>Email:</strong> ${user.email} <br>
+              <strong>City:</strong> ${user.address.city}
+            `;
+            container.appendChild(div);
+          });
+        })
+        .catch(error => {
+          console.error("Error fetching data:", error);
+        });
+    }
+  </script><hr>
+
+  <h1>Task 37</h1>
+  <h2>Display loading message while fetching data</h2>
+<h2>Fetch Users with Loading Message</h2>
+
+  <button onclick="fetchUsers()">Load Users</button>
+
+  <p id="loading"></p>
+  <div id="userContainer"></div>
+
+  <script>
+    function fetchUsers() {
+      const loading = document.getElementById("loading");
+      const container = document.getElementById("userContainer");
+
+      // Show loading message
+      loading.textContent = "Loading...";
+      container.innerHTML = "";
+
+      fetch("https://jsonplaceholder.typicode.com/users")
+        .then(response => response.json())
+        .then(data => {
+          loading.textContent = ""; // Remove loading message
+
+          data.forEach(user => {
+            const div = document.createElement("div");
+            div.className = "user";
+            div.innerHTML = `
+              <strong>Name:</strong> ${user.name} <br>
+              <strong>Email:</strong> ${user.email} <br>
+              <strong>City:</strong> ${user.address.city}
+            `;
+            container.appendChild(div);
+          });
+        })
+        .catch(error => {
+          loading.textContent = "Failed to fetch data!";
+          console.error("Error:", error);
+        });
+    }
+  </script><hr>
+
+  <h1>Task 38</h1>
+  <h2>Handle API error and display error message</h2>
+
+<h2>Fetch API with Error Handling</h2>
+
+  <button onclick="fetchUsers()">Load Users</button>
+
+  <p id="loading"></p>
+  <p id="error"></p>
+  <div id="userContainer"></div>
+
+  <script>
+    function fetchUsers() {
+      const loading = document.getElementById("loading");
+      const errorMsg = document.getElementById("error");
+      const container = document.getElementById("userContainer");
+
+      loading.textContent = "Loading...";
+      errorMsg.textContent = "";
+      container.innerHTML = "";
+
+      fetch("https://jsonplaceholder.typicode.com/users123") // ❌ Invalid URL to show error
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("API responded with status: " + response.status);
+          }
+          return response.json();
+        })
+        .then(data => {
+          loading.textContent = "";
+
+          data.forEach(user => {
+            const div = document.createElement("div");
+            div.className = "user";
+            div.innerHTML = `
+              <strong>Name:</strong> ${user.name}<br>
+              <strong>Email:</strong> ${user.email}
+            `;
+            container.appendChild(div);
+          });
+        })
+        .catch(error => {
+          loading.textContent = "";
+          errorMsg.textContent = "Failed to load data: " + error.message;
+          console.error("Error:", error);
+        });
+    }
+  </script><hr>
+
+<h1>Task 39</h1>
+<h2>Render list of users from API response</h2>
+ <h2>User List</h2>
+<div id="users"></div>
+<script>const usersContainer = document.getElementById("users");
+
+fetch("https://jsonplaceholder.typicode.com/users")
+    .then(res => res.json())
+    .then(data => {
+        data.forEach(user => {
+            usersContainer.innerHTML += `
+                <div class="user-card">
+                    <h3>${user.name}</h3>
+                    <p><strong>Username:</strong> ${user.username}</p>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                </div>
+            `;
+        });
+    })
+    .catch(err => {
+        usersContainer.innerHTML = <p style="color:red;">Failed to load users.</p>;
+    });
+</script><hr>
+
+
+
+</body>
+</html>
